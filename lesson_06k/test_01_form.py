@@ -3,7 +3,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-
 def test_form():
     driver = webdriver.Edge()
 
@@ -44,6 +43,27 @@ def test_form():
         )
 
         assert "data-types-submitted.html" in driver.current_url
+
+        red_field = wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, ".alert-danger")
+            )
+        )
+
+        assert "alert-danger" in red_field.get_attribute("class")
+
+        green_fields = wait.until(
+            lambda d: (
+                elements
+                if len(elements := d.find_elements(
+                    By.CSS_SELECTOR, ".alert-success"
+                )) == 9
+                else False
+            )
+        )
+
+        for field in green_fields:
+            assert "alert-success" in field.get_attribute("class")
 
     finally:
         driver.quit()
