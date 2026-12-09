@@ -222,3 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 .vscode/
+# Allure reports
+lesson_10/allure-results/
+lesson_10/allure-report/
+
